@@ -1,0 +1,29 @@
+# 14.23 (r230729) on-console verification milestones — sanitized
+# Source: PR #417 chain beacons + kdump.elf. LAN IPs, run IDs, timestamps removed.
+
+## Run A — kernel dump (kdump.elf)
+
+p12fd-root-check|getuid=0x00000000|geteuid=0x00000000|k1=358
+p12fd-gpu-leaf-verified|rd=0x00000008|val=0x400007c11e177|expect=0x400007c11e177|ok=1|k1=420
+p12fd-gpu-srccheck|srcFlags=0x100000000000017|want=0x100000000000017|k1=420
+p12esc2-sdk-rw|target=0xffffff8090879800|setM=0|setV=0|val=0x1122334455667788|expect=0x1122334455667788|ok=1|k1=1063
+p12esc2-sdk-copyout|w1=0|w2=0|rv=8|val=0x1122334455667788|expect=0x1122334455667788|ok=1|k1=1068
+p12esc2-sdk-copyin|w1=0|w2=0|wrv=8|val=0x8877665544332211|expect=0x8877665544332211|ok=1|k1=1080
+p12esc2-elx-fetch|status=200|len=99656|magic=7f454c46|rx=0x2018a0000|rw=0x201920000
+p12esc2-elx-loaded|entry=0x2019a0000|bias=0x2019a0000|base=0x2019a0000|dst=0x2019a0000|rwx=1|mainRet=0|stopSys=0|stopKernel=0|stopInit=0|img=0x80000|copied=0x5e000|wr=0x00001000|rd=0x00001000|k1=1271
+p12esc2-elx-pre|entry=0x2019a0000|args=0x10009c1400|getpid=0x83c41fa50|kpipe=0xffffa2df3b251680|kdata=0xffffffff8bfe0000|ovr=1|rwpipe=2071,2072|rwpair=2078,2079|k1=1283
+
+INFO ps5-kdump fw=0x14230000 uid=0 euid=0 slide=0x49a70000 ktext=0xffffffffc9c80000 kdata=0xffffffffca960000 allproc=0xffffffffcd239ea0 rootvnode=0xffffffffcdabb510 secflags=0xffffffffcb704064 qa=0xffffffffcb704088 utok=0xffffffffcb7040f0 secflags_rc=0 secflags_val=0x00000017 allproc_rc=0 allproc_val=0xfffff8644ec98cf0 rootvnode_rc=0 rootvnode_val=0xfffff8640336eee0 text_dump=0
+rodata.bin 14307328 bytes  (base 0xffffffffca960000)
+data.bin   19778600 bytes  (base 0xffffffffcb705000)
+bss.bin    17826840 bytes  (base 0xffffffffcc9e1c28)
+done: 51912768 bytes in 3 section(s), 0 failed chunks
+
+## Run B — ★Debug Settings unlocked, krw.elf loaded
+
+p12fd-root-check|getuid=0x00000000|geteuid=0x00000000|k1=355
+p12fd-gpu-leaf-verified|rd=0x00000008|val=0x400007e9ae177|expect=0x400007e9ae177|ok=1|k1=417
+p12fd-gpu-srccheck|srcFlags=0x100000000000017|want=0x100000000000017|k1=417
+p12esc2-elx-fetch|status=200|len=99656|magic=7f454c46|rx=0x201840000|rw=0x2018c0000
+p12esc2-elx-loaded|entry=0x201940000|bias=0x201940000|base=0x201940000|dst=0x201940000|rwx=1|mainRet=0|stopSys=0|stopKernel=0|stopInit=0|img=0x80000|copied=0x5e000|wr=0x00001000|rd=0x00001000|k1=1268
+p12esc2-elx-pre|entry=0x201940000|args=0x1000286400|getpid=0x832eb7a50|kpipe=0xffff9a9831809d40|kdata=0xffffffff996a0000|ovr=1|rwpipe=2072,2073|rwpair=2079,2080|k1=1280
